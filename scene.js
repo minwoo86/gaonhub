@@ -333,8 +333,12 @@ function init({ canvas, labels, onFail }) {
   const spots = labels.map(el => ({ el, at: el.dataset.at.split(',').map(Number), from: +el.dataset.from, to: +el.dataset.to }));
   function tags() { for (const s of spots) { const a = ss(s.from, s.from + .06, p) * (1 - ss(s.to - .06, s.to, p)); s.el.style.opacity = a; if (a < .01) { s.el.style.visibility = 'hidden'; continue; } s.el.style.visibility = 'visible'; Q.set(...s.at).project(cam); const w = s.el.offsetWidth / 2 + 8, x = clamp((Q.x + 1) / 2 * vw, w, vw - w); s.el.style.transform = `translate(${x}px,${(1 - Q.y) / 2 * vh}px) translate(-50%,-50%)`; } }
   function draw(ms) { const t = ms / 1000; place(t); pose(t); gl.render(scene, cam); tags(); }
+  let q = 1, slow = 0, seen = 0, size = '';
   function tick(ms) {
     raf = 0; if (!on || document.hidden) return;
+    /* 휴대폰: 멈춰 있을 때는 초당 30장, 움직임이 버거우면 해상도를 낮춘다 */
+    if (small && !still && p === goal && ms - last < 30) { raf = requestAnimationFrame(tick); return; }
+    if (small && p !== goal) { slow += ms - last < 200 ? ms - last : 0; if (++seen === 40) { if (slow / 40 > 24 && q > .7) { q -= .17; api.resize(true); } slow = seen = 0; } }
     const dt = Math.min(.05, (ms - last) / 1000 || .016); last = ms;
     p = still ? Math.round(goal) : Math.abs(goal - p) < .0006 ? goal : p + (goal - p) * (1 - Math.exp(-dt * 7)); px += (mx - px) * dt * 3; py += (my - py) * dt * 3;
     draw(ms); if (!still) raf = requestAnimationFrame(tick);
@@ -344,7 +348,7 @@ function init({ canvas, labels, onFail }) {
   document.addEventListener('visibilitychange', wake);
   const api = {
     setProgress(v) { goal = clamp(v, 0, 7.5); wake(); }, visible(v) { on = v; wake(); },
-    resize() { vw = canvas.clientWidth; vh = canvas.clientHeight; const r = Math.min(devicePixelRatio || 1, vw < 860 ? 2 : 1.75); gl.setPixelRatio(r); gl.setSize(vw, vh, false); PM.uniforms.uPx.value = (vw < 860 ? 1.7 : clamp(vw / 560, 1.8, 3)) * r; wake(); },
+    resize() { vw = canvas.clientWidth; vh = canvas.clientHeight; const r = Math.min(devicePixelRatio || 1, vw < 860 ? 1.6 : 1.75) * q, k = [vw, vh, r].join(); if (k === size) return; size = k; gl.setPixelRatio(r); gl.setSize(vw, vh, false); PM.uniforms.uPx.value = (vw < 860 ? 1.7 : clamp(vw / 560, 1.8, 3)) * r; wake(); },
     still(v) { on = false; p = goal = v; draw(0); } /* 점검용: 한 장면만 그리기 */
   };
   snap(); api.resize();
