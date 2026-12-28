@@ -276,3 +276,12 @@ address dl{margin:16px 0 0}address dl div{display:grid;grid-template-columns:4.2
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 .kb{font-style:normal}
+
+@media(max-height:520px) and (orientation:landscape){ /* 가로로 돌린 휴대폰: 왼쪽 글, 오른쪽 3D */
+ body{font-size:14.5px}.stage>header{padding-block:6px}
+ .step:not(.hero),.hero{align-items:center;padding:52px max(4vw,16px) 8px;min-height:130svh}.hero{min-height:100svh}
+ .step:not(.hero) .pane,.hero .pane{position:static;width:44%;max-width:none;padding:0;background:none}
+ .hero h1{font-size:25px}.hero .pane p:first-of-type{font-size:13.5px;line-height:1.5;margin-top:8px}.acts{margin-top:10px}.btn{min-height:42px;padding:0 14px;font-size:14px}
+ .step:not(.hero) .pane{width:37%} .pane h2{font-size:20px}.pane h3{font-size:14px;margin-bottom:4px}.pane h3 img{width:26px;height:26px}.pane p{font-size:13.5px;margin-top:4px;line-height:1.5}.pane ul{margin-top:6px}.pane li{padding:4px 0;font-size:13.5px}.pane small{font-size:12px;margin-top:4px}
+ h2,.split h2,.field h2{font-size:23px}.band{padding-block:44px}
+}
