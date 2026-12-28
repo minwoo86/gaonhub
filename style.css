@@ -265,7 +265,12 @@ address dl{margin:16px 0 0}address dl div{display:grid;grid-template-columns:4.2
  .trio{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;margin:32px -16px 0;padding:2px 16px 12px;scroll-padding:16px}.trio>div{flex:0 0 76%;scroll-snap-align:start;padding:20px 18px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule)}.auto .trio>div{background:rgba(255,255,255,.08);box-shadow:none}.trio h3{font-size:19px}
  .can{display:flex;flex-wrap:wrap;gap:7px;padding:0;list-style:none}.can li{padding:6px 11px;border-radius:9px;background:var(--field);color:var(--ink);font-size:15px;line-height:1.35}
  .shots figure a{overflow-x:auto;overscroll-behavior-x:contain}.shots figure img{width:auto;max-width:none;height:410px}.shots figcaption::before{content:'화면을 옆으로 밀면 나머지가 보이고, 누르면 크게 열립니다';display:block;margin-bottom:10px;font-size:14px;color:var(--soft)}
- .kb{display:none}.lays{display:grid!important;grid-template-columns:repeat(6,1fr);gap:6px}.lays button{width:auto!important}
+ body{font-size:15px}.hero h1{font-size:clamp(25px,7.2vw,34px)}.hero .pane p:first-of-type{font-size:14.5px;line-height:1.6;margin-top:12px}.hero{padding-top:74px}.acts{margin-top:14px}
+ h2,.split h2,.field h2{font-size:clamp(21px,5.8vw,27px)}.split .more h2{font-size:20px}.head{margin-bottom:22px}
+ .pane h2{font-size:clamp(20px,5.5vw,26px)}.pane h3,.split h3,.field h3,.auto .head h3,.tools h3{font-size:15px}.pane h3{margin-bottom:6px}.pane h3 img{width:28px;height:28px}
+ .step:not(.hero) .pane{padding:16px 16px 18px}.pane p{font-size:14px;margin-top:6px}.pane ul{margin-top:8px}.pane li{padding:5px 0;font-size:14px}.pane small,.note{font-size:12.5px}
+ .btn{min-height:44px;padding:0 16px;font-size:14.5px}.trio h3{font-size:16px}.can li{font-size:13.5px}.picks button{font-size:14px}.plan p{font-size:15px}.shots figcaption::before{font-size:13px}
+ input{font-size:16px!important}.kb{display:none}.lays{display:grid!important;grid-template-columns:repeat(6,1fr);gap:6px}.lays button{width:auto!important}
  .race{gap:13px}#files .fm button{min-height:40px}.plan li{min-height:78px;padding-bottom:18px}.apps a{font-size:15px}#find{margin:0;padding:0 11px}.stage>header{gap:8px}header nav .go{padding:0 12px}#find svg{display:none}}
 @media(max-width:400px){.brand{font-size:16px}.brand img{width:30px;height:30px}#find,header nav a{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}

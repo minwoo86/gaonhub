@@ -299,7 +299,7 @@ function init({ canvas, labels, onFail }) {
   const Q = new T.Vector3();
   function place(t) {
     const k = clamp(Math.floor(p), 0, 7), f = ss(.12, .88, p - k), a = V[k], b = V[Math.min(7, k + 1)], v = a.map((n, i) => mix(n, b[i], f)), narrow = vw < 860, s = ss(0, 1, p);
-    const fw = narrow ? .93 : mix(.57, .555, s), fh = narrow ? .5 : .9, cx = narrow ? .5 : mix(.72, .665, s), cy = narrow ? mix(.71, .29, s) : mix(.55, .5, s);
+    const fw = narrow ? mix(.77, .77, s) : mix(.47, .53, s), fh = narrow ? .44 : .9, cx = narrow ? .5 : mix(.72, .665, s), cy = narrow ? mix(.7, .32, s) : mix(.55, .5, s);
     const tan = Math.tan(cam.fov / 2 * Math.PI / 180) * 2, d = Math.max(v[2] / (tan * vw / vh * fw), v[3] / (tan * fh));
     const sway = still ? 0 : 1, yaw = (v[0] + sway * (Math.sin(t * .22) * 4 * (1 - s) + px * 5 * (1 - ss(2.6, 2.9, p) * (1 - ss(3.1, 3.4, p))))) * Math.PI / 180, pit = (Math.min(89.4, v[1] + sway * py * 2.5)) * Math.PI / 180;
     cam.position.set(v[4] + Math.sin(yaw) * Math.cos(pit) * d, v[5] + Math.sin(pit) * d, v[6] + Math.cos(yaw) * Math.cos(pit) * d); cam.lookAt(v[4], v[5], v[6]); cam.aspect = vw / vh;
