@@ -223,7 +223,7 @@ header nav a:hover{background:rgba(255,255,255,.16)}header nav .go{background:#f
 @keyframes draw{from{stroke-dashoffset:1}}@keyframes fin{from{opacity:0}}@keyframes pop{from{transform:scale(0)}}@keyframes grow{from{transform:scaleX(0)}}@keyframes drop{from{opacity:0;transform:translateY(-40px)}}@keyframes take{from{fill:#fff}}
 @media(max-width:1099px){.desk{grid-template-columns:minmax(0,210px) minmax(0,1fr)}.tools{grid-column:1/-1}.tools ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:0 20px}}
 @media(max-width:859px){.desk{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:1fr 1fr}.show svg{min-height:0}.show .cap{font-size:16px}}
-@media(max-width:620px){.show text{font-size:23px}.show .sm{font-size:20px}}
+@media(max-width:620px){.show text{font-size:24px}.show .sm{font-size:20px}}
 /* 가축사육제한, 하수도 */
 .field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px clamp(32px,5vw,72px);padding:clamp(72px,9vw,136px) max(4vw,16px,calc(50vw - 620px))}
 .field h3{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:19px;font-weight:700}.field h3 img{width:44px;height:44px}
@@ -265,6 +265,9 @@ address dl{margin:16px 0 0}address dl div{display:grid;grid-template-columns:4.2
  .trio{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px;margin:32px -16px 0;padding:2px 16px 12px;scroll-padding:16px}.trio>div{flex:0 0 76%;scroll-snap-align:start;padding:20px 18px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule)}.auto .trio>div{background:rgba(255,255,255,.08);box-shadow:none}.trio h3{font-size:19px}
  .can{display:flex;flex-wrap:wrap;gap:7px;padding:0;list-style:none}.can li{padding:6px 11px;border-radius:9px;background:var(--field);color:var(--ink);font-size:15px;line-height:1.35}
  .shots figure a{overflow-x:auto;overscroll-behavior-x:contain}.shots figure img{width:auto;max-width:none;height:410px}.shots figcaption::before{content:'화면을 옆으로 밀면 나머지가 보이고, 누르면 크게 열립니다';display:block;margin-bottom:10px;font-size:14px;color:var(--soft)}
+ .kb{display:none}.lays{display:grid!important;grid-template-columns:repeat(6,1fr);gap:6px}.lays button{width:auto!important}
  .race{gap:13px}#files .fm button{min-height:40px}.plan li{min-height:78px;padding-bottom:18px}.apps a{font-size:15px}#find{margin:0;padding:0 11px}.stage>header{gap:8px}header nav .go{padding:0 12px}#find svg{display:none}}
 @media(max-width:400px){.brand{font-size:16px}.brand img{width:30px;height:30px}#find,header nav a{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.kb{font-style:normal}
